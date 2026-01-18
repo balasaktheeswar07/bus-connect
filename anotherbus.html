@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Campus Bus Connect</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- ===== CSS START ===== -->
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        body {
+            background-color: #f4f6f9;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        header {
+            background-color: #1e293b;
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 32px;
+        }
+
+        header p {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+
+        nav {
+            background-color: #0f172a;
+            padding: 10px;
+            text-align: center;
+        }
+
+        nav a {
+            color: #e5e7eb;
+            text-decoration: none;
+            margin: 0 12px;
+            font-weight: bold;
+        }
+
+        nav a:hover {
+            color: #38bdf8;
+        }
+
+        section {
+            background: white;
+            padding: 20px;
+            margin: 20px auto;
+            width: 90%;
+            max-width: 1000px;
+            border-radius: 8px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+        }
+
+        section h2 {
+            margin-bottom: 10px;
+            color: #1e293b;
+        }
+
+        section h3 {
+            margin-top: 15px;
+            color: #334155;
+        }
+
+        form {
+            margin-top: 10px;
+        }
+
+        input, button {
+            padding: 8px;
+            margin-top: 6px;
+            width: 100%;
+            max-width: 400px;
+        }
+
+        button {
+            background-color: #2563eb;
+            color: white;
+            border: none;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        button:hover {
+            background-color: #1d4ed8;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+
+        th {
+            background-color: #2563eb;
+            color: white;
+            padding: 10px;
+        }
+
+        td {
+            padding: 10px;
+            border: 1px solid #ddd;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f1f5f9;
+        }
+        
+        ul {
+            margin-top: 10px;
+            padding-left: 20px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 15px;
+            background-color: #0f172a;
+            color: #cbd5f5;
+            margin-top: 20px;
+        }
+    </style>
+    <!-- ===== CSS END ===== -->
+</head>
+
+<body>
+
+<header>
+    <h1>CampusBus Connect</h1>
+    <p>Smart College & Government Bus Information System</p>
+</header>
+
+<nav>
+    <a href="#home">Home</a>
+    <a href="#college-buses">College Buses</a>
+    <a href="#missed-bus">Missed Bus Help</a>
+    <a href="#govt-buses">Government Buses</a>
+    <a href="#about">About</a>
+</nav>
+
+<section id="home">
+    <h2>Welcome</h2>
+    <p>
+        This website helps students find college bus routes,
+        alternative government buses, and the fastest way to reach
+        college or home efficiently.
+    </p>
+
+    <h3>Quick Search</h3>
+    <input type="text" id="search" placeholder="Eg: Bus 12 or Anna Nagar">
+    <button type="button" onclick="searchBus()">Search</button>
+</section>
+
+<section id="college-buses">
+    <h2>College Bus Routes</h2>
+    <table>
+        <tr>
+            <th>Bus Number</th>
+            <th>Route</th>
+            <th>Morning</th>
+            <th>Evening</th>
+        </tr>
+        
+        <tr>
+            <td>CIT-17</td>
+            <td>Town → Market → College</td>
+            <td>6:25 AM</td>
+            <td>4:30 PM</td>
+        </tr>
+        <tr>
+            <td>CIT-2</td>
+            <td>Bus Stand → Main Road → College</td>
+            <td>7:20 AM</td>
+            <td>4:40 PM</td>
+        </tr>
+        <tr>
+            <td>CIT-3</td>
+            <td>Railway Station → City Center → College</td>
+            <td>7:30 AM</td>
+            <td>4:50 PM</td>
+        </tr>
+    </table>
+</section>
+
+<section id="missed-bus">
+    <h2>Missed Your College Bus?</h2>
+    <p>Enter your location to find the nearest bus stop and best alternatives.</p>
+
+    <input type="text" id="location" placeholder="Eg: Kovil Street">
+    <input type="time" id="time">
+    <button type="button" onclick="findNearestBus()">Find Nearest Bus</button>
+
+    <ul>
+        <li>Nearest Bus Stop: CIT college</li>
+        <li>Recommended Govt Bus: 19A, 19</li>
+        <li>Estimated Time: 25 minutes</li>
+    </ul>
+</section>
+
+<section id="govt-buses">
+    <h2>Government Bus Information</h2>
+    <table>
+        <tr>
+            <th>Bus Number</th>
+            <th>Route</th>
+            <th>Frequency</th>
+        </tr>
+        <tr>
+            <td>45A</td>
+            <td>CIT Bus Stop → Kundrathur Bustand -> Kilambakkam</td>
+            <td>Every 15 mins</td>
+        </tr>
+        <tr>
+            <td>23B</td>
+            <td> College Gate -> kundrathur -> tambaram</td>
+            <td>Every 20 mins</td>
+        </tr>
+        <tr>
+            <td>18C</td>
+            <td>CIT bustop → poonamalle -> chrompet Railway Station → guindy</td>
+            <td>Every 30 mins</td>
+        </tr>
+    </table>
+</section>
+
+<section id="about" >
+    <h2>About This Project</h2>
+    <p>
+        CampusBus Connect is a student-focused web application designed
+        to help college students reach their destination faster by
+        providing organized transport information.
+    </p>
+    <p>
+        <strong>Developed by:</strong> Balasaktheeswar & team<br>
+        <strong>College:</strong> CHENNAI INSTITUTE OF TECHNOLOGY<br>
+        <strong>Department:</strong> CSE
+    </p>
+</section>
+
+<footer style="background-color: #0f172a;">
+    <p>&copy; 2026 CampusBus Connect | Student Project</p>
+</footer>
+
+<!-- ===== JAVASCRIPT START ===== -->
+<script>
+    const collegeBuses = [
+        { number: "CB-01", route: "Town → Market → College" },
+        { number: "CB-02", route: "Bus Stand → Main Road → College" },
+        { number: "CB-03", route: "Railway Station → City Center → College" }
+    ];
+
+    const govtBuses = [
+        { number: "45A", route: "Main Bus Stand → College Road" },
+        { number: "23B", route: "City Center → College Gate" },
+        { number: "18C", route: "Railway Station → College" }
+    ];
+
+    function searchBus() {
+        const input = document.getElementById("search").value.toLowerCase();
+        let result = "";
+
+        collegeBuses.forEach(bus => {
+            if (bus.number.toLowerCase().includes(input) || bus.route.toLowerCase().includes(input)) {
+                result += "College Bus: " + bus.number + " - " + bus.route + "\n";
+            }
+        });
+
+        govtBuses.forEach(bus => {
+            if (bus.number.toLowerCase().includes(input) || bus.route.toLowerCase().includes(input)) {
+                result += "Govt Bus: " + bus.number + " - " + bus.route + "\n";
+            }
+        });
+
+        if (result === "") {
+            result = "No bus found.";
+        }
+
+        alert(result);
+    }
+
+    function findNearestBus() {
+        const location = document.getElementById("location").value;
+
+        if (location === "") {
+            alert("Please enter your location");
+            return;
+        }
+
+        alert(
+            "Nearest Bus Stop: Main Road Stop\n" +
+            "Recommended Govt Bus: 45A\n" +
+            "Estimated Travel Time: 25 minutes"
+        );
+    }
+</script>
+<!-- ===== JAVASCRIPT END ===== -->
+
+</body>
+</html>

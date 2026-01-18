@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Bus Alternative System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+    <h1>🚍 Bus Recovery & Alternative System</h1>
+    <p class="subtitle">Find the best alternative when you miss your bus</p>
+
+    <!-- Selection Card -->
+    <div class="card">
+        <h2>Where did you miss the bus?</h2>
+
+        <label class="option">
+            <input type="radio" name="missed" value="pickup" onclick="showOptions()">
+            Missed at <b>Home </b>
+        </label>
+
+        <label class="option">
+            <input type="radio" name="missed" value="college" onclick="showOptions()">
+            Missed at <b>College </b>
+        </label>
+    </div>
+
+    <!-- Result Card -->
+    <div class="card hidden" id="result">
+        <h2>Available Alternatives</h2>
+        <ul id="optionsList"></ul>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

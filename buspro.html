@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <style>
+/* RESET */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+/* BODY */
+body {
+    background-color: #f4f6f9;
+    color: #333;
+    line-height: 1.6;
+}
+
+/* HEADER */
+header {
+    background-color: #1e293b;
+    color: white;
+    padding: 20px;
+    text-align: center;
+}
+
+header h1 {
+    font-size: 32px;
+}
+
+header p {
+    font-size: 14px;
+    opacity: 0.9;
+}
+
+/* NAVIGATION */
+nav {
+    background-color: #0f172a;
+    padding: 10px;
+    text-align: center;
+}
+
+nav a {
+    color: #e5e7eb;
+    text-decoration: none;
+    margin: 0 12px;
+    font-weight: bold;
+}
+
+nav a:hover {
+    color: #38bdf8;
+}
+
+/* SECTIONS */
+section {
+    background: white;
+    padding: 20px;
+    margin: 20px auto;
+    width: 90%;
+    max-width: 1000px;
+    border-radius: 8px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+
+section h2 {
+    margin-bottom: 10px;
+    color: #1e293b;
+}
+
+section h3 {
+    margin-top: 15px;
+    color: #334155;
+}
+
+/* FORMS */
+form {
+    margin-top: 10px;
+}
+
+input, button {
+    padding: 8px;
+    margin-top: 6px;
+    width: 100%;
+    max-width: 400px;
+}
+
+button {
+    background-color: #2563eb;
+    color: white;
+    border: none;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+button:hover {
+    background-color: #1d4ed8;
+}
+
+/* TABLES */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+}
+
+th {
+    background-color: #2563eb;
+    color: white;
+    padding: 10px;
+}
+
+td {
+    padding: 10px;
+    border: 1px solid #ddd;
+}
+
+tr:nth-child(even) {
+    background-color: #f1f5f9;
+}
+
+/* LIST */
+ul {
+    margin-top: 10px;
+    padding-left: 20px;
+}
+
+/* FOOTER */
+footer {
+    text-align: center;
+    padding: 15px;
+    background-color: #0f172a;
+    color: #cbd5f5;
+    margin-top: 20px;
+}
+    </style>
+    <meta charset="UTF-8">
+    <title>CampusBus Connect</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header>
+        <h1>Campus Bus Connect</h1>
+        <em><h2>specially for CITIANS</h2></em>
+        <p>Smart College & Government Bus Information System</p>
+        <hr>
+    </header>
+
+    <!-- NAVIGATION -->
+    <nav>
+        <a href="#home">Home</a> |
+        <a href="#college-buses">College Buses</a> |
+        <a href="#missed-bus">Missed Bus Help</a> |
+        <a href="#govt-buses">Government Buses</a> |
+        <a href="#about">About</a>
+        <hr>
+    </nav>
+
+    <!-- HOME SECTION -->
+    <section id="home">
+        <h2>Welcome</h2>
+        <p>
+            This website helps students find college bus routes, 
+            alternative government buses, and the fastest way to reach
+            college or home efficiently.
+        </p>
+
+        <h3>Quick Search</h3>
+        <form>
+            <label for="search">Enter Bus Number or Location:</label><br>
+            <input type="text" id="search" name="search" placeholder="Eg: Bus 12 or Anna Nagar">
+            <button type="submit" onclick="searchBus()">Search</button>
+        </form>
+        <hr>
+    </section>
+
+    <!-- COLLEGE BUS ROUTES -->
+    <section id="college-buses">
+        <h2>College Bus Routes</h2>
+
+        <table border="1" cellpadding="8">
+            <tr>
+                <th>Bus Number</th>
+                <th>Route</th>
+                <th>Morning Time</th>
+                <th>Evening Time</th>
+            </tr>
+
+            <tr>
+                <td>CB-01</td>
+                <td>Town → Market → College</td>
+                <td>7:10 AM</td>
+                <td>4:30 PM</td>
+            </tr>
+
+            <tr>
+                <td>CB-02</td>
+                <td>Bus Stand → Main Road → College</td>
+                <td>7:20 AM</td>
+                <td>4:40 PM</td>
+            </tr>
+
+            <tr>
+                <td>CB-03</td>
+                <td>Railway Station → City Center → College</td>
+                <td>7:30 AM</td>
+                <td>4:50 PM</td>
+            </tr>
+        </table>
+        <hr>
+    </section>
+
+    <!-- MISSED BUS SECTION -->
+    <section id="missed-bus">
+        <h2>Missed Your College Bus?</h2>
+        <p>Enter your current location to find the nearest bus stop and best alternative buses.</p>
+
+        <form>
+            <label for="location">Your Current Location:</label><br>
+            <input type="text" id="location" name="location" placeholder="Eg: Kovil Street"><br><br>
+
+            <label for="time">Current Time:</label><br>
+            <input type="time" id="time" name="time"><br><br>
+
+            <button type="submit">Find Nearest Bus</button>
+        </form>
+
+        <h3>Suggested Result (Sample)</h3>
+        <ul>
+            <li>Nearest Bus Stop: Main Road Stop</li>
+            <li>Government Bus: 45A</li>
+            <li>Expected Travel Time: 25 minutes</li>
+        </ul>
+        <hr>
+    </section>
+
+    <!-- GOVERNMENT BUS INFO -->
+    <section id="govt-buses">
+        <h2>Government Bus Information</h2>
+
+        <table border="1" cellpadding="8">
+            <tr>
+                <th>Bus Number</th>
+                <th>Route</th>
+                <th>Frequency</th>
+            </tr>
+
+            <tr>
+                <td>45A</td>
+                <td>Main Bus Stand → College Road</td>
+                <td>Every 15 mins</td>
+            </tr>
+
+            <tr>
+                <td>23B</td>
+                <td>City Center → College Gate</td>
+                <td>Every 20 mins</td>
+            </tr>
+
+            <tr>
+                <td>18C</td>
+                <td>Railway Station → College</td>
+                <td>Every 30 mins</td>
+            </tr>
+        </table>
+        <hr>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about">
+        <h2>About This Project</h2>
+        <p>
+            CampusBus Connect is a student-focused web application designed
+            to help college students reach their destination faster by
+            providing organized transport information.
+        </p>
+
+        <p>
+            <strong>Developed by:</strong> [Your Name]<br>
+            <strong>College:</strong> [Your College Name]<br>
+            <strong>Department:</strong> [Your Department]
+        </p>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <hr>
+        <p>&copy; 2026 CampusBus Connect | Student Project</p>
+    </footer>
+<script>
+    /* SAMPLE DATA (later this will come from database) */
+
+const collegeBuses = [
+    { number: "CIT-17", route: "poonamalle → paruthipattu → ayapppakkam", morning: "06:25 AM", evening: "4:30 PM" },
+    { number: "CIT-58", route: "Bus Stand → Main Road → College", morning: "7:20 AM", evening: "4:40 PM" },
+    { number: "CB-03", route: "Railway Station → City Center → College", morning: "7:30 AM", evening: "4:50 PM" }
+];
+
+const govtBuses = [
+    { number: "45A", route: "Main Bus Stand → College Road", frequency: "15 mins" },
+    { number: "23B", route: "City Center → College Gate", frequency: "20 mins" },
+    { number: "18C", route: "Railway Station → College", frequency: "30 mins" }
+];
+
+/* SEARCH FUNCTION */
+function searchBus() {
+    const input = document.getElementById("search").value.toLowerCase();
+    let result = "";
+
+    collegeBuses.forEach(bus => {
+        if (bus.number.toLowerCase().includes(input) || bus.route.toLowerCase().includes(input)) {
+            result += `College Bus Found: ${bus.number} | ${bus.route}\n`;
+        }
+    });
+
+    govtBuses.forEach(bus => {
+        if (bus.number.toLowerCase().includes(input) || bus.route.toLowerCase().includes(input)) {
+            result += `Govt Bus Found: ${bus.number} | ${bus.route}\n`;
+        }
+    });
+
+    if (result === "") {
+        result = "No bus found. Try another number or location.";
+    }
+
+    alert(result);
+}
+
+/* MISSED BUS LOGIC */
+function findNearestBus() {
+    const location = document.getElementById("location").value;
+
+    if (location === "") {
+        alert("Please enter your location");
+        return;
+    }
+
+    // Simple demo logic
+    alert(
+        "Nearest Bus Stop: Main Road Stop\n" +
+        "Recommended Govt Bus: 45A\n" +
+        "Estimated Time: 25 minutes"
+    );
+}
+</script>
+</body>
+</html>
